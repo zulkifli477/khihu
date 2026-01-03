@@ -1,0 +1,539 @@
+# Disease Taxonomy Extended
+# Hierarchical structure for ~26,000 diseases representation
+# Compatible with existing focused diseases (25 diseases)
+
+# Taxonomy Structure:
+# CATEGORY → BODY SYSTEM → DISEASE GROUP → ICD-10 RANGE → ICD-10 SPECIFIC
+
+taxonomy:
+  # ====================================
+  # INFECTIOUS DISEASES
+  # ====================================
+  - category: "Infectious"
+    systems:
+      - system: "Respiratory Infections"
+        groups:
+          - group: "Upper Respiratory Tract Infections"
+            icd10_range: "J00-J06"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Common cold (J00)", "Acute pharyngitis (J02)", "Acute URTI (J06.9)"]
+            anchor_diseases: ["J00", "J06.9"]  # From existing focus
+            
+          - group: "Lower Respiratory Tract Infections"
+            icd10_range: "J12-J18"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Pneumonia (J18.9)", "Bronchopneumonia (J18.0)"]
+            anchor_diseases: ["J18.9", "J18.0"]
+            
+          - group: "Tuberculosis"
+            icd10_range: "A15-A19"
+            infectious_flag: true
+            chronic_flag: true
+            examples: ["Pulmonary TB (A15.9)", "TB confirmed (A15.0)"]
+            anchor_diseases: ["A15.0", "A15.9", "A16.0", "A16.9"]
+            sensitive: false
+            
+      - system: "Vector-Borne Diseases"
+        groups:
+          - group: "Dengue & Flavivirus"
+            icd10_range: "A90-A92"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Dengue fever (A90)", "Severe dengue (A91)"]
+            anchor_diseases: ["A90", "A91"]
+            
+          - group: "Malaria"
+            icd10_range: "B50-B54"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["P. falciparum (B50)", "P. vivax (B51)", "Unspecified (B54)"]
+            anchor_diseases: ["B50", "B51", "B54"]
+            
+          - group: "Other Vector-Borne"
+            icd10_range: "A75-A79, A92-A99"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Typhus", "Yellow fever", "Chikungunya"]
+            
+      - system: "Blood-Borne Infections"
+        groups:
+          - group: "HIV/AIDS"
+            icd10_range: "B20-B24, Z21"
+            infectious_flag: true
+            chronic_flag: true
+            examples: ["HIV disease (B20)", "Asymptomatic HIV (Z21)"]
+            anchor_diseases: ["B20", "Z21"]
+            sensitive: true  # Group level only
+            safety_note: "Indicative only - serology confirmation required"
+            
+          - group: "Viral Hepatitis"
+            icd10_range: "B15-B19"
+            infectious_flag: true
+            chronic_flag: true
+            examples: ["Acute Hepatitis B (B16)", "Chronic Hepatitis B (B18.1)", "Chronic Hepatitis C (B18.2)"]
+            anchor_diseases: ["B16", "B18.1", "B18.2"]
+            
+          - group: "Other Blood-Borne"
+            icd10_range: "A50-A64, B25-B49"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Syphilis", "CMV", "EBV"]
+            
+      - system: "Gastrointestinal Infections"
+        groups:
+          - group: "Bacterial Enteritis"
+            icd10_range: "A00-A09"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Typhoid fever (A01.0)", "Gastroenteritis (A09)"]
+            anchor_diseases: ["A01.0", "A09"]
+            
+          - group: "Parasitic Infections"
+            icd10_range: "B65-B83"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Amoebiasis", "Giardiasis", "Helminthiasis"]
+            
+      - system: "Systemic Infections"
+        groups:
+          - group: "Sepsis & Septicemia"
+            icd10_range: "A40-A41"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Sepsis unspecified (A41.9)"]
+            anchor_diseases: ["A41.9"]
+            
+          - group: "COVID-19"
+            icd10_range: "U07.1-U07.2"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["COVID-19 virus identified (U07.1)"]
+            anchor_diseases: ["U07.1"]
+            
+          - group: "Other Systemic Infections"
+            icd10_range: "A20-A49, A80-A89"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Meningitis", "Encephalitis", "Rabies"]
+            
+      - system: "Genitourinary Infections"
+        groups:
+          - group: "Urinary Tract Infections"
+            icd10_range: "N30-N39"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["UTI unspecified (N39.0)"]
+            anchor_diseases: ["N39.0"]
+            
+          - group: "Sexually Transmitted Infections"
+            icd10_range: "A50-A64"
+            infectious_flag: true
+            chronic_flag: false
+            examples: ["Gonorrhea", "Chlamydia", "Syphilis"]
+            
+  # ====================================
+  # NON-INFECTIOUS DISEASES
+  # ====================================
+  - category: "Non-Infectious"
+    systems:
+      - system: "Cardiovascular"
+        groups:
+          - group: "Hypertension"
+            icd10_range: "I10-I16"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Essential hypertension (I10)", "Hypertensive heart disease (I11)"]
+            anchor_diseases: ["I10", "I11"]
+            
+          - group: "Ischemic Heart Disease"
+            icd10_range: "I20-I25"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Angina (I20.9)", "Acute MI (I21)", "Chronic IHD (I25)"]
+            
+          - group: "Heart Failure"
+            icd10_range: "I50"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Heart failure unspecified (I50.9)", "Left ventricular failure (I50.1)"]
+            anchor_diseases: ["I50.9", "I50.1"]
+            
+          - group: "Other Cardiovascular"
+            icd10_range: "I00-I09, I26-I99"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Rheumatic heart disease", "Cardiomyopathy", "Arrhythmias"]
+            
+      - system: "Respiratory (Non-Infectious)"
+        groups:
+          - group: "Asthma"
+            icd10_range: "J45-J46"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Asthma unspecified (J45.9)"]
+            anchor_diseases: ["J45.9"]
+            
+          - group: "COPD"
+            icd10_range: "J44"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["COPD unspecified (J44.9)", "COPD with acute infection (J44.0)"]
+            anchor_diseases: ["J44.9", "J44.0"]
+            
+          - group: "Other Respiratory"
+            icd10_range: "J30-J43, J47-J99"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Allergic rhinitis", "Bronchiectasis", "Interstitial lung disease"]
+            
+      - system: "Endocrine & Metabolic"
+        groups:
+          - group: "Diabetes Mellitus Type 2"
+            icd10_range: "E11"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Type 2 DM without complications (E11.9)", "Type 2 DM with hyperglycemia (E11.65)", "Type 2 DM with kidney complications (E11.2)"]
+            anchor_diseases: ["E11.9", "E11.65", "E11.2"]
+            
+          - group: "Diabetes Mellitus Type 1"
+            icd10_range: "E10"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Type 1 DM"]
+            
+          - group: "Thyroid Disorders"
+            icd10_range: "E00-E07"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Hypothyroidism", "Hyperthyroidism", "Goiter"]
+            
+          - group: "Dyslipidemia"
+            icd10_range: "E78"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Hyperlipidemia unspecified (E78.5)"]
+            anchor_diseases: ["E78.5"]
+            
+          - group: "Obesity"
+            icd10_range: "E66"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Obesity unspecified (E66.9)"]
+            anchor_diseases: ["E66.9"]
+            
+          - group: "Other Metabolic"
+            icd10_range: "E08-E09, E13-E77, E79-E90"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Metabolic syndrome", "Gout", "Electrolyte disorders"]
+            
+      - system: "Renal & Urinary"
+        groups:
+          - group: "Chronic Kidney Disease"
+            icd10_range: "N18"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["CKD stage 3 (N18.3)", "CKD stage 4 (N18.4)", "CKD stage 5 (N18.5)", "CKD unspecified (N18.9)"]
+            anchor_diseases: ["N18.3", "N18.4", "N18.5", "N18.9"]
+            
+          - group: "Other Renal"
+            icd10_range: "N00-N17, N19-N29"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Glomerulonephritis", "Nephrotic syndrome", "Renal failure"]
+            
+      - system: "Neurological"
+        groups:
+          - group: "Cerebrovascular Disease"
+            icd10_range: "I60-I69"
+            infectious_flag: false
+            chronic_flag: false
+            examples: ["Cerebral infarction (I63.9)", "Intracerebral hemorrhage", "Subarachnoid hemorrhage"]
+            anchor_diseases: ["I63.9"]
+            
+          - group: "Epilepsy"
+            icd10_range: "G40-G41"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Epilepsy", "Status epilepticus"]
+            
+          - group: "Headache Disorders"
+            icd10_range: "G43-G44"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Migraine", "Tension headache"]
+            
+          - group: "Other Neurological"
+            icd10_range: "G00-G39, G45-G99"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Parkinson's", "Alzheimer's", "Multiple sclerosis"]
+            
+      - system: "Gastrointestinal (Non-Infectious)"
+        groups:
+          - group: "Gastritis & Dyspepsia"
+            icd10_range: "K29, K30"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Gastritis unspecified (K29.70)", "Functional dyspepsia (K30)"]
+            anchor_diseases: ["K29.70", "K30"]
+            
+          - group: "Peptic Ulcer Disease"
+            icd10_range: "K25-K28"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Gastric ulcer", "Duodenal ulcer"]
+            
+          - group: "Functional GI Disorders"
+            icd10_range: "K58-K59"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Irritable bowel syndrome", "Constipation (K59.0)"]
+            anchor_diseases: ["K59.0"]
+            
+          - group: "Other GI"
+            icd10_range: "K00-K28, K31-K57, K60-K95"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["GERD", "Inflammatory bowel disease", "Liver disease"]
+            
+      - system: "Hematological"
+        groups:
+          - group: "Anemia"
+            icd10_range: "D50-D64"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Iron deficiency anemia (D50.9)", "Anemia unspecified (D64.9)"]
+            anchor_diseases: ["D50.9", "D64.9"]
+            
+          - group: "Coagulation Disorders"
+            icd10_range: "D65-D69"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Coagulation defects", "Purpura"]
+            
+          - group: "Other Hematological"
+            icd10_range: "D00-D49, D70-D89"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Leukemia", "Lymphoma", "Myelodysplastic syndromes"]
+            sensitive: true  # Group level only for malignancies
+            
+      - system: "Musculoskeletal"
+        groups:
+          - group: "Arthritis & Arthropathies"
+            icd10_range: "M00-M25"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Rheumatoid arthritis", "Osteoarthritis", "Gout"]
+            
+          - group: "Soft Tissue Disorders"
+            icd10_range: "M60-M79"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Myositis", "Panniculitis (M79.3)"]
+            anchor_diseases: ["M79.3"]
+            
+          - group: "Other Musculoskeletal"
+            icd10_range: "M26-M59, M80-M99"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Osteoporosis", "Back pain", "Fibromyalgia"]
+            
+      - system: "Autoimmune & Connective Tissue"
+        groups:
+          - group: "Systemic Connective Tissue Disorders"
+            icd10_range: "M30-M36"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Systemic involvement unspecified (M35.9)", "SLE", "Scleroderma"]
+            anchor_diseases: ["M35.9"]
+            
+          - group: "Other Autoimmune"
+            icd10_range: "M05-M14, M37-M49"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Rheumatoid arthritis", "Vasculitis"]
+            
+      - system: "Mental & Behavioral"
+        groups:
+          - group: "Mood Disorders"
+            icd10_range: "F30-F39"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Depression", "Bipolar disorder"]
+            
+          - group: "Anxiety Disorders"
+            icd10_range: "F40-F48"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Generalized anxiety", "Panic disorder"]
+            
+      - system: "Neoplasms"
+        groups:
+          - group: "Malignant Neoplasms"
+            icd10_range: "C00-C97"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Various cancers"]
+            sensitive: true  # Group level only
+            safety_note: "Indicative only - histopathology confirmation required"
+            
+          - group: "Benign Neoplasms"
+            icd10_range: "D10-D36"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Benign tumors"]
+            
+          - group: "Neoplasms of Uncertain Behavior"
+            icd10_range: "D37-D48"
+            infectious_flag: false
+            chronic_flag: true
+            examples: ["Uncertain behavior neoplasms"]
+            sensitive: true
+
+  # ====================================
+  # GENERAL & SYMPTOMATIC
+  # ====================================
+  - category: "General"
+    systems:
+      - system: "Symptoms & Signs"
+        groups:
+          - group: "General Symptoms"
+            icd10_range: "R50-R69"
+            infectious_flag: false
+            chronic_flag: false
+            examples: ["Fever unspecified (R50.9)", "Fatigue", "Weight loss"]
+            anchor_diseases: ["R50.9"]
+            
+          - group: "Respiratory Symptoms"
+            icd10_range: "R05-R06"
+            infectious_flag: false
+            chronic_flag: false
+            examples: ["Cough", "Abnormal breathing"]
+            
+          - group: "Cardiovascular Symptoms"
+            icd10_range: "R00-R04"
+            infectious_flag: false
+            chronic_flag: false
+            examples: ["Abnormal heart rate", "Chest pain"]
+            
+          - group: "Other Symptoms"
+            icd10_range: "R70-R94"
+            infectious_flag: false
+            chronic_flag: false
+            examples: ["Abnormal lab findings", "Abnormal imaging"]
+
+# Mapping from existing focused diseases to groups
+anchor_disease_mapping:
+  # 5 Penyakit Utama
+  "A90": "Infectious.Respiratory Infections.Dengue & Flavivirus"
+  "A91": "Infectious.Respiratory Infections.Dengue & Flavivirus"
+  "A15.0": "Infectious.Respiratory Infections.Tuberculosis"
+  "A15.9": "Infectious.Respiratory Infections.Tuberculosis"
+  "A16.0": "Infectious.Respiratory Infections.Tuberculosis"
+  "A16.9": "Infectious.Respiratory Infections.Tuberculosis"
+  "J00": "Infectious.Respiratory Infections.Upper Respiratory Tract Infections"
+  "J06.9": "Infectious.Respiratory Infections.Upper Respiratory Tract Infections"
+  "J18.9": "Infectious.Respiratory Infections.Lower Respiratory Tract Infections"
+  "E11.9": "Non-Infectious.Endocrine & Metabolic.Diabetes Mellitus Type 2"
+  "E11.65": "Non-Infectious.Endocrine & Metabolic.Diabetes Mellitus Type 2"
+  "E11.2": "Non-Infectious.Endocrine & Metabolic.Diabetes Mellitus Type 2"
+  "I10": "Non-Infectious.Cardiovascular.Hypertension"
+  "I11": "Non-Infectious.Cardiovascular.Hypertension"
+  
+  # Penyakit Menular Tambahan
+  "B20": "Infectious.Blood-Borne Infections.HIV/AIDS"
+  "Z21": "Infectious.Blood-Borne Infections.HIV/AIDS"
+  "B16": "Infectious.Blood-Borne Infections.Viral Hepatitis"
+  "B18.1": "Infectious.Blood-Borne Infections.Viral Hepatitis"
+  "B18.2": "Infectious.Blood-Borne Infections.Viral Hepatitis"
+  "A01.0": "Infectious.Gastrointestinal Infections.Bacterial Enteritis"
+  "A41.9": "Infectious.Systemic Infections.Sepsis & Septicemia"
+  "U07.1": "Infectious.Systemic Infections.COVID-19"
+  "N39.0": "Infectious.Genitourinary Infections.Urinary Tract Infections"
+  "J18.0": "Infectious.Respiratory Infections.Lower Respiratory Tract Infections"
+  "B50": "Infectious.Vector-Borne Diseases.Malaria"
+  "B51": "Infectious.Vector-Borne Diseases.Malaria"
+  "B54": "Infectious.Vector-Borne Diseases.Malaria"
+  
+  # Penyakit Tidak Menular Tambahan
+  "N18.3": "Non-Infectious.Renal & Urinary.Chronic Kidney Disease"
+  "N18.4": "Non-Infectious.Renal & Urinary.Chronic Kidney Disease"
+  "N18.5": "Non-Infectious.Renal & Urinary.Chronic Kidney Disease"
+  "N18.9": "Non-Infectious.Renal & Urinary.Chronic Kidney Disease"
+  "I50.9": "Non-Infectious.Cardiovascular.Heart Failure"
+  "I50.1": "Non-Infectious.Cardiovascular.Heart Failure"
+  "I63.9": "Non-Infectious.Neurological.Cerebrovascular Disease"
+  "J45.9": "Non-Infectious.Respiratory (Non-Infectious).Asthma"
+  "J44.9": "Non-Infectious.Respiratory (Non-Infectious).COPD"
+  "J44.0": "Non-Infectious.Respiratory (Non-Infectious).COPD"
+  "D64.9": "Non-Infectious.Hematological.Anemia"
+  "D50.9": "Non-Infectious.Hematological.Anemia"
+  "E78.5": "Non-Infectious.Endocrine & Metabolic.Dyslipidemia"
+  "E66.9": "Non-Infectious.Endocrine & Metabolic.Obesity"
+  "K29.70": "Non-Infectious.Gastrointestinal (Non-Infectious).Gastritis & Dyspepsia"
+  "K30": "Non-Infectious.Gastrointestinal (Non-Infectious).Gastritis & Dyspepsia"
+  "M35.9": "Non-Infectious.Autoimmune & Connective Tissue.Systemic Connective Tissue Disorders"
+
+# Group inference rules
+group_inference_rules:
+  # Pattern-based classification
+  patterns:
+    - pattern: "fever + leukocytosis + respiratory_symptoms"
+      likely_groups: ["Infectious.Respiratory Infections.Lower Respiratory Tract Infections", "Infectious.Respiratory Infections.Upper Respiratory Tract Infections"]
+      
+    - pattern: "thrombocytopenia + hemoconcentration + fever"
+      likely_groups: ["Infectious.Respiratory Infections.Dengue & Flavivirus"]
+      
+    - pattern: "afb_positive + chronic_fever + weight_loss"
+      likely_groups: ["Infectious.Respiratory Infections.Tuberculosis"]
+      
+    - pattern: "hyperglycemia + glucosuria"
+      likely_groups: ["Non-Infectious.Endocrine & Metabolic.Diabetes Mellitus Type 2"]
+      
+    - pattern: "hypertension + normal_labs"
+      likely_groups: ["Non-Infectious.Cardiovascular.Hypertension"]
+      
+    - pattern: "elevated_creatinine + elevated_urea + anemia"
+      likely_groups: ["Non-Infectious.Renal & Urinary.Chronic Kidney Disease"]
+      
+    - pattern: "hypotension + tachycardia + fever"
+      likely_groups: ["Infectious.Systemic Infections.Sepsis & Septicemia"]
+      
+    - pattern: "hypoxia + fever + respiratory_symptoms"
+      likely_groups: ["Infectious.Systemic Infections.COVID-19", "Infectious.Respiratory Infections.Lower Respiratory Tract Infections"]
+      
+    - pattern: "leukopenia + anemia + weight_loss"
+      likely_groups: ["Infectious.Blood-Borne Infections.HIV/AIDS"]
+      safety_note: "Indicative only - requires serology confirmation"
+      
+    - pattern: "elevated_liver_enzymes + jaundice"
+      likely_groups: ["Infectious.Blood-Borne Infections.Viral Hepatitis"]
+      
+    - pattern: "urinary_leukocytosis + dysuria"
+      likely_groups: ["Infectious.Genitourinary Infections.Urinary Tract Infections"]
+      
+    - pattern: "heart_failure_signs + hypertension"
+      likely_groups: ["Non-Infectious.Cardiovascular.Heart Failure", "Non-Infectious.Cardiovascular.Hypertension"]
+      
+    - pattern: "neurological_deficit + hypertension"
+      likely_groups: ["Non-Infectious.Neurological.Cerebrovascular Disease"]
+      
+    - pattern: "bronchospasm + episodic_symptoms"
+      likely_groups: ["Non-Infectious.Respiratory (Non-Infectious).Asthma"]
+      
+    - pattern: "chronic_obstruction + smoking_history"
+      likely_groups: ["Non-Infectious.Respiratory (Non-Infectious).COPD"]
+      
+    - pattern: "anemia + low_iron"
+      likely_groups: ["Non-Infectious.Hematological.Anemia"]
+      
+    - pattern: "epigastric_pain + acid_symptoms"
+      likely_groups: ["Non-Infectious.Gastrointestinal (Non-Infectious).Gastritis & Dyspepsia"]
+      
+    - pattern: "systemic_inflammation + autoantibodies"
+      likely_groups: ["Non-Infectious.Autoimmune & Connective Tissue.Systemic Connective Tissue Disorders"]
+      safety_note: "Indicative only - requires serology and clinical correlation"

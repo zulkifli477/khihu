@@ -1,0 +1,291 @@
+# Safety Rules and Red Flags for Medical AI
+# Extended for 25 diseases (5 utama + 20 tambahan)
+
+safety_rules:
+  # Critical Red Flags (General)
+  red_flags:
+    - condition: "systolic_bp < 90"
+      message: "Hipotensi kritis - segera evaluasi syok"
+      severity: "Kritis"
+      diseases: ["Sepsis", "DBD", "Severe dengue"]
+      
+    - condition: "systolic_bp > 180"
+      message: "Hipertensi krisis - monitor ketat"
+      severity: "Berat"
+      diseases: ["Hypertension", "Stroke"]
+      
+    - condition: "heart_rate < 50"
+      message: "Bradikardia - evaluasi gangguan jantung"
+      severity: "Berat"
+      diseases: ["Heart failure", "Stroke"]
+      
+    - condition: "heart_rate > 120"
+      message: "Takhikardia - evaluasi penyebab"
+      severity: "Sedang"
+      diseases: ["Sepsis", "DBD", "COVID-19"]
+      
+    - condition: "temperature > 38.5"
+      message: "Demam tinggi - evaluasi infeksi"
+      severity: "Sedang"
+      diseases: ["DBD", "TB", "ISPA", "Sepsis", "COVID-19", "Malaria", "Typhoid"]
+      
+    - condition: "spo2 < 92"
+      message: "Hipoksia - segera oksigenasi"
+      severity: "Kritis"
+      diseases: ["COVID-19", "Pneumonia", "COPD", "TB", "Sepsis"]
+      
+    - condition: "hemoglobin < 7"
+      message: "Anemia berat - pertimbangkan transfusi"
+      severity: "Berat"
+      diseases: ["Anemia", "CKD", "HIV/AIDS"]
+      
+    - condition: "leukosit > 15000"
+      message: "Leukositosis - evaluasi infeksi atau leukemia"
+      severity: "Sedang"
+      diseases: ["ISPA", "Pneumonia", "Sepsis", "ISK"]
+      
+    - condition: "leukosit < 3000"
+      message: "Leukopenia - evaluasi imunosupresi"
+      severity: "Sedang"
+      diseases: ["DBD", "HIV/AIDS", "Sepsis"]
+      
+    - condition: "glucose > 250"
+      message: "Hiperglikemia berat - evaluasi ketoasidosis"
+      severity: "Berat"
+      diseases: ["Diabetes Type 2"]
+      
+    - condition: "creatinine > 2.0"
+      message: "Gagal ginjal - evaluasi fungsi renal"
+      severity: "Berat"
+      diseases: ["CKD", "Diabetes Type 2", "Heart failure"]
+    
+    # Disease-Specific Red Flags
+    
+    # DBD (Dengue)
+    - condition: "trombosit < 100000"
+      message: "Trombositopenia - waspada DBD atau perdarahan"
+      severity: "Berat"
+      diseases: ["DBD", "Severe dengue"]
+      
+    - condition: "hematocrit > 50"
+      message: "Hemokonsentrasi - waspada DBD"
+      severity: "Sedang"
+      diseases: ["DBD", "Severe dengue"]
+      
+    - condition: "trombosit < 50000"
+      message: "Trombositopenia berat - waspada perdarahan DBD"
+      severity: "Kritis"
+      diseases: ["Severe dengue"]
+    
+    # TB (Tuberculosis)
+    - condition: "afb_result == 'Positive'"
+      message: "BTA positif - konfirmasi TB, isolasi dan terapi OAT"
+      severity: "Berat"
+      diseases: ["Pulmonary Tuberculosis"]
+      
+    - condition: "temperature > 37.5 && afb_result == 'Positive'"
+      message: "Demam + BTA positif - TB aktif, segera terapi"
+      severity: "Berat"
+      diseases: ["Pulmonary Tuberculosis"]
+    
+    # Diabetes
+    - condition: "glucose > 300"
+      message: "Hiperglikemia ekstrem - waspada ketoasidosis diabetik"
+      severity: "Kritis"
+      diseases: ["Diabetes Type 2"]
+      
+    - condition: "urine_keton == 'Positive' && glucose > 250"
+      message: "Ketonuria + hiperglikemia - waspada DKA"
+      severity: "Kritis"
+      diseases: ["Diabetes Type 2"]
+    
+    # Sepsis
+    - condition: "systolic_bp < 90 && temperature > 38.5"
+      message: "Syok septik - kondisi darurat"
+      severity: "Kritis"
+      diseases: ["Sepsis"]
+      
+    - condition: "leukosit > 20000 || leukosit < 4000"
+      message: "Leukosit abnormal ekstrem - waspada sepsis"
+      severity: "Berat"
+      diseases: ["Sepsis"]
+    
+    # COVID-19
+    - condition: "spo2 < 94 && temperature > 37.5"
+      message: "Hipoksia + demam - waspada COVID-19 berat"
+      severity: "Kritis"
+      diseases: ["COVID-19"]
+    
+    # HIV/AIDS
+    - condition: "leukosit < 4000 && hemoglobin < 10"
+      message: "Leukopenia + anemia - waspada HIV/AIDS atau imunosupresi"
+      severity: "Berat"
+      diseases: ["HIV disease", "AIDS"]
+    
+    # Hepatitis
+    - condition: "sgot > 100 || sgpt > 100"
+      message: "Hepatitis - evaluasi fungsi hati"
+      severity: "Berat"
+      diseases: ["Hepatitis B", "Hepatitis C"]
+    
+    # CKD
+    - condition: "creatinine > 3.0"
+      message: "Gagal ginjal berat - pertimbangkan dialisis"
+      severity: "Kritis"
+      diseases: ["CKD"]
+      
+    - condition: "ureum > 100"
+      message: "Uremia berat - evaluasi dialisis"
+      severity: "Kritis"
+      diseases: ["CKD"]
+    
+    # Heart Failure
+    - condition: "heart_rate > 110 && systolic_bp < 100"
+      message: "Gagal jantung akut - kondisi darurat"
+      severity: "Kritis"
+      diseases: ["Heart failure"]
+    
+    # Stroke
+    - condition: "systolic_bp > 180 && heart_rate > 100"
+      message: "Hipertensi krisis + takhikardia - waspada stroke"
+      severity: "Kritis"
+      diseases: ["Stroke"]
+    
+    # ISK
+    - condition: "urine_leukocyte > 10"
+      message: "Piuria - konfirmasi ISK"
+      severity: "Sedang"
+      diseases: ["Urinary tract infection"]
+    
+    # Anemia
+    - condition: "hemoglobin < 8"
+      message: "Anemia sedang-berat - evaluasi penyebab"
+      severity: "Berat"
+      diseases: ["Anemia"]
+
+  # Emergency Conditions
+  emergency_conditions:
+    - "Acute myocardial infarction"
+    - "Stroke"
+    - "Sepsis"
+    - "Acute respiratory failure"
+    - "Anaphylaxis"
+    - "Diabetic ketoacidosis"
+    - "Severe dengue with shock"
+    - "TB with massive hemoptysis"
+    - "COVID-19 with ARDS"
+    - "Heart failure with cardiogenic shock"
+    
+  # Disease-Specific Emergency Patterns
+  disease_emergency_patterns:
+    DBD:
+      - "Trombosit < 50000 + Hematokrit > 50"
+      - "Hipotensi + Trombositopenia"
+      - "Perdarahan aktif"
+    
+    TB:
+      - "BTA positif + Demam tinggi"
+      - "Hemoptisis masif"
+      - "TB milier"
+    
+    Sepsis:
+      - "Hipotensi + Demam + Leukosit abnormal"
+      - "Syok septik"
+      - "Multi-organ failure"
+    
+    COVID-19:
+      - "SpO2 < 90 + Demam"
+      - "ARDS"
+      - "Respiratory failure"
+    
+    Diabetes:
+      - "Glukosa > 400 + Ketonuria"
+      - "DKA (Diabetic Ketoacidosis)"
+      - "HHS (Hyperosmolar Hyperglycemic State)"
+    
+    Heart_Failure:
+      - "Hipotensi + Takhikardia"
+      - "Pulmonary edema"
+      - "Cardiogenic shock"
+    
+    Stroke:
+      - "Hipertensi krisis + Defisit neurologis"
+      - "Hemorrhagic stroke"
+      - "Large vessel occlusion"
+    
+  # Drug Interaction Warnings
+  drug_interactions:
+    - drugs: ["Warfarin", "Aspirin"]
+      warning: "Risiko perdarahan meningkat"
+      
+    - drugs: ["ACE Inhibitor", "Potassium"]
+      warning: "Risiko hiperkalemia"
+      
+    - drugs: ["Metformin", "Contrast dye"]
+      warning: "Risiko asidosis laktat - hentikan metformin sebelum kontras"
+      
+    - drugs: ["ARV", "Rifampicin"]
+      warning: "Interaksi obat TB dan HIV - konsultasi spesialis"
+      
+    - drugs: ["Digoxin", "Furosemide"]
+      warning: "Monitor elektrolit dan fungsi ginjal"
+
+# Clinical Correlation Patterns
+clinical_patterns:
+  DBD:
+    pattern: "Trombosit ↓ + Hematokrit ↑ + Leukosit ↓ + Demam tinggi"
+    interpretation: "Klasik DBD - waspada syok dengue"
+    
+  TB:
+    pattern: "BTA + + Demam lama + BB turun + Anemia"
+    interpretation: "TB aktif - isolasi dan terapi OAT"
+    
+  ISPA:
+    pattern: "Leukosit ↑ + Demam + Batuk pilek"
+    interpretation: "Infeksi saluran napas akut"
+    
+  Diabetes:
+    pattern: "GDP ↑ + GD2PP ↑ + Glukosuria"
+    interpretation: "Diabetes tidak terkontrol"
+    
+  Hypertension:
+    pattern: "TD ≥ 140/90 + Lab normal"
+    interpretation: "Hipertensi esensial"
+    
+  Sepsis:
+    pattern: "Leukosit abnormal + Hipotensi + Demam"
+    interpretation: "Syok septik - kondisi darurat"
+    
+  COVID-19:
+    pattern: "Demam + Sesak + SpO2 ↓"
+    interpretation: "COVID-19 dengan hipoksia"
+    
+  HIV:
+    pattern: "Leukosit ↓ + BB turun + Infeksi oportunistik"
+    interpretation: "HIV/AIDS - waspada tanpa konfirmasi pasti"
+    
+  CKD:
+    pattern: "Kreatinin ↑ + Ureum ↑ + Anemia"
+    interpretation: "Gagal ginjal kronik"
+    
+  Heart_Failure:
+    pattern: "Hipotensi + Takhikardia + Edema"
+    interpretation: "Gagal jantung kongestif"
+
+# Disclaimer Text
+disclaimer: |
+  PERINGATAN MEDIS:
+  
+  Sistem AI ini adalah alat bantu klinis (Clinical Decision Support System) 
+  dan BUKAN pengganti penilaian medis profesional.
+  
+  - Hasil ini hanya untuk analisis awal dan referensi
+  - Diagnosis akhir harus ditentukan oleh dokter yang kompeten
+  - Dalam keadaan darurat, segera hubungi layanan medis darurat
+  - Tidak ada dosis obat yang diberikan - konsultasi dokter wajib
+  - AI ini tidak bertanggung jawab atas keputusan klinis
+  - Untuk HIV: AI hanya memberikan indikasi, konfirmasi dengan tes serologi wajib
+  - Untuk TB: Konfirmasi dengan kultur dan tes sensitivitas obat
+  - Untuk DBD: Monitor ketat trombosit dan hematokrit
+  
+  ⚠️ AI ini hanya alat bantu klinis, bukan pengganti dokter.

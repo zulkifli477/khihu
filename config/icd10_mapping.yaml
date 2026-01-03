@@ -1,0 +1,346 @@
+# ICD-10 Code Mapping for Medical AI CDSS
+# Fokus: 5 Penyakit Utama + 20 Penyakit Tambahan
+
+icd10_codes:
+  # ====================================
+  # 5 PENYAKIT UTAMA (FOKUS UTAMA)
+  # ====================================
+  
+  # 1. Dengue Hemorrhagic Fever (DBD)
+  - code: "A90"
+    name: "Dengue fever"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+    
+  - code: "A91"
+    name: "Severe dengue"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+  
+  # 2. Tuberkulosis Paru (TB)
+  - code: "A15.0"
+    name: "Tuberculosis of lung, confirmed by sputum smear with or without culture"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+    
+  - code: "A15.9"
+    name: "Respiratory tuberculosis unspecified, confirmed bacteriologically and histologically"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+    
+  - code: "A16.0"
+    name: "Tuberculosis of lung, bacteriologically and histologically negative"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+    
+  - code: "A16.9"
+    name: "Respiratory tuberculosis unspecified, without mention of bacteriological or histological confirmation"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+  
+  # 3. ISPA (Infeksi Saluran Pernapasan Akut)
+  - code: "J00"
+    name: "Acute nasopharyngitis (common cold)"
+    category: "Respiratory"
+    priority: "high"
+    disease_type: "infectious"
+    
+  - code: "J06.9"
+    name: "Acute upper respiratory infection, unspecified"
+    category: "Respiratory"
+    priority: "high"
+    disease_type: "infectious"
+    
+  - code: "J18.9"
+    name: "Pneumonia, organism unspecified"
+    category: "Respiratory"
+    priority: "high"
+    disease_type: "infectious"
+  
+  # 4. Diabetes Mellitus Tipe 2
+  - code: "E11.9"
+    name: "Type 2 diabetes mellitus without complications"
+    category: "Endocrine"
+    priority: "high"
+    disease_type: "non_infectious"
+    
+  - code: "E11.65"
+    name: "Type 2 diabetes mellitus with hyperglycemia"
+    category: "Endocrine"
+    priority: "high"
+    disease_type: "non_infectious"
+    
+  - code: "E11.2"
+    name: "Type 2 diabetes mellitus with kidney complications"
+    category: "Endocrine"
+    priority: "high"
+    disease_type: "non_infectious"
+  
+  # 5. Hipertensi
+  - code: "I10"
+    name: "Essential (primary) hypertension"
+    category: "Cardiovascular"
+    priority: "high"
+    disease_type: "non_infectious"
+    
+  - code: "I11"
+    name: "Hypertensive heart disease"
+    category: "Cardiovascular"
+    priority: "high"
+    disease_type: "non_infectious"
+  
+  # ====================================
+  # PENYAKIT MENULAR (INFECTIOUS)
+  # ====================================
+  
+  # 6. HIV / AIDS
+  - code: "B20"
+    name: "HIV disease"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+    
+  - code: "Z21"
+    name: "Asymptomatic HIV infection status"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # 7. Hepatitis B
+  - code: "B16"
+    name: "Acute hepatitis B"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+    
+  - code: "B18.1"
+    name: "Chronic viral hepatitis B without delta-agent"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # 8. Hepatitis C
+  - code: "B18.2"
+    name: "Chronic viral hepatitis C"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # 9. Demam Tifoid
+  - code: "A01.0"
+    name: "Typhoid fever"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # 10. Sepsis
+  - code: "A41.9"
+    name: "Sepsis, unspecified organism"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+  
+  # 11. COVID-19
+  - code: "U07.1"
+    name: "COVID-19, virus identified"
+    category: "Infectious"
+    priority: "high"
+    disease_type: "infectious"
+  
+  # 12. Infeksi Saluran Kemih (ISK)
+  - code: "N39.0"
+    name: "Urinary tract infection, site not specified"
+    category: "Urinary"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # 13. Pneumonia Infeksius
+  - code: "J18.0"
+    name: "Bronchopneumonia, unspecified organism"
+    category: "Respiratory"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # 14. Malaria
+  - code: "B50"
+    name: "Plasmodium falciparum malaria"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+    
+  - code: "B51"
+    name: "Plasmodium vivax malaria"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+    
+  - code: "B54"
+    name: "Unspecified malaria"
+    category: "Infectious"
+    priority: "medium"
+    disease_type: "infectious"
+  
+  # ====================================
+  # PENYAKIT TIDAK MENULAR (NON-INFECTIOUS)
+  # ====================================
+  
+  # 15. Penyakit Ginjal Kronik (CKD)
+  - code: "N18.3"
+    name: "Chronic kidney disease, stage 3 (moderate)"
+    category: "Urinary"
+    priority: "medium"
+    disease_type: "non_infectious"
+    
+  - code: "N18.4"
+    name: "Chronic kidney disease, stage 4 (severe)"
+    category: "Urinary"
+    priority: "medium"
+    disease_type: "non_infectious"
+    
+  - code: "N18.5"
+    name: "Chronic kidney disease, stage 5"
+    category: "Urinary"
+    priority: "medium"
+    disease_type: "non_infectious"
+    
+  - code: "N18.9"
+    name: "Chronic kidney disease, unspecified"
+    category: "Urinary"
+    priority: "medium"
+    disease_type: "non_infectious"
+  
+  # 16. Gagal Jantung Kongestif
+  - code: "I50.9"
+    name: "Heart failure, unspecified"
+    category: "Cardiovascular"
+    priority: "medium"
+    disease_type: "non_infectious"
+    
+  - code: "I50.1"
+    name: "Left ventricular failure"
+    category: "Cardiovascular"
+    priority: "medium"
+    disease_type: "non_infectious"
+  
+  # 17. Stroke Iskemik
+  - code: "I63.9"
+    name: "Cerebral infarction, unspecified"
+    category: "Neurological"
+    priority: "high"
+    disease_type: "non_infectious"
+  
+  # 18. Asma Bronkial
+  - code: "J45.9"
+    name: "Asthma, unspecified"
+    category: "Respiratory"
+    priority: "medium"
+    disease_type: "non_infectious"
+  
+  # 19. PPOK (Penyakit Paru Obstruktif Kronik)
+  - code: "J44.9"
+    name: "Chronic obstructive pulmonary disease, unspecified"
+    category: "Respiratory"
+    priority: "medium"
+    disease_type: "non_infectious"
+    
+  - code: "J44.0"
+    name: "Chronic obstructive pulmonary disease with acute lower respiratory infection"
+    category: "Respiratory"
+    priority: "medium"
+    disease_type: "non_infectious"
+  
+  # 20. Anemia
+  - code: "D64.9"
+    name: "Anemia, unspecified"
+    category: "Hematological"
+    priority: "medium"
+    disease_type: "non_infectious"
+    
+  - code: "D50.9"
+    name: "Iron deficiency anemia, unspecified"
+    category: "Hematological"
+    priority: "medium"
+    disease_type: "non_infectious"
+  
+  # 21. Dislipidemia
+  - code: "E78.5"
+    name: "Hyperlipidemia, unspecified"
+    category: "Metabolic"
+    priority: "low"
+    disease_type: "non_infectious"
+  
+  # 22. Obesitas
+  - code: "E66.9"
+    name: "Obesity, unspecified"
+    category: "Metabolic"
+    priority: "low"
+    disease_type: "non_infectious"
+  
+  # 23. Gastritis / Dispepsia
+  - code: "K29.70"
+    name: "Gastritis, unspecified, without bleeding"
+    category: "Gastrointestinal"
+    priority: "low"
+    disease_type: "non_infectious"
+    
+  - code: "K30"
+    name: "Functional dyspepsia"
+    category: "Gastrointestinal"
+    priority: "low"
+    disease_type: "non_infectious"
+  
+  # 24. Penyakit Autoimun (indikatif)
+  - code: "M35.9"
+    name: "Systemic involvement of connective tissue, unspecified"
+    category: "Autoimmune"
+    priority: "medium"
+    disease_type: "non_infectious"
+  
+  # ====================================
+  # PENYAKIT LAINNYA (SUPPORTING)
+  # ====================================
+  
+  - code: "J20.9"
+    name: "Acute bronchitis, unspecified"
+    category: "Respiratory"
+    priority: "low"
+    disease_type: "infectious"
+  
+  - code: "R50.9"
+    name: "Fever, unspecified"
+    category: "General"
+    priority: "low"
+    disease_type: "unknown"
+
+# Severity Levels
+severity_levels:
+  - "Ringan"
+  - "Sedang"
+  - "Berat"
+  - "Kritis"
+
+# Risk Levels
+risk_levels:
+  - "Rendah"
+  - "Sedang"
+  - "Tinggi"
+
+# Intervention Types
+intervention_types:
+  - "Observasi"
+  - "Pemeriksaan Lanjutan"
+  - "Rujukan"
+  - "Rawat Inap"
+  - "Konsultasi Spesialis"
+
+# Disease Type Classification
+disease_types:
+  - "infectious"
+  - "non_infectious"
+  - "unknown"

@@ -1,0 +1,811 @@
+# ICD-10 Range Registry
+# High-level clinical descriptions for ICD-10 ranges
+# Supports ~26,000 diseases through range-based inference
+
+icd10_ranges:
+  # ====================================
+  # INFECTIOUS DISEASES (A00-B99)
+  # ====================================
+  
+  # Intestinal Infectious Diseases
+  - range: "A00-A09"
+    description: "Bacterial and viral intestinal infections"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Leukocytosis, possible dehydration markers"
+    examples: ["Typhoid fever (A01.0)", "Gastroenteritis (A09)"]
+    
+  # Tuberculosis
+  - range: "A15-A19"
+    description: "Tuberculosis in various sites"
+    infectious: true
+    chronic: true
+    typical_lab_pattern: "AFB positive, anemia, elevated ESR/CRP"
+    examples: ["Pulmonary TB (A15.9)", "TB confirmed (A15.0)"]
+    
+  # Zoonotic Bacterial Diseases
+  - range: "A20-A28"
+    description: "Zoonotic bacterial diseases"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Variable - depends on specific disease"
+    
+  # Other Bacterial Diseases
+  - range: "A30-A49"
+    description: "Other bacterial diseases including sepsis"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Leukocytosis or leukopenia, elevated inflammatory markers"
+    examples: ["Sepsis (A41.9)"]
+    
+  # Sexually Transmitted Infections
+  - range: "A50-A64"
+    description: "Infections with predominantly sexual transmission"
+    infectious: true
+    chronic: true
+    typical_lab_pattern: "Variable - serology and culture dependent"
+    
+  # Other Spirochetal Diseases
+  - range: "A65-A69"
+    description: "Other spirochetal diseases"
+    infectious: true
+    chronic: false
+    
+  # Other Diseases Caused by Chlamydiae
+  - range: "A70-A74"
+    description: "Chlamydial infections"
+    infectious: true
+    chronic: false
+    
+  # Rickettsioses
+  - range: "A75-A79"
+    description: "Rickettsial diseases"
+    infectious: true
+    chronic: false
+    
+  # Viral Infections of Central Nervous System
+  - range: "A80-A89"
+    description: "Viral infections affecting CNS"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "CSF pleocytosis, elevated protein"
+    
+  # Arthropod-Borne Viral Fevers
+  - range: "A90-A99"
+    description: "Arthropod-borne viral fevers including dengue"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Thrombocytopenia, hemoconcentration, leukopenia"
+    examples: ["Dengue fever (A90)", "Severe dengue (A91)"]
+    
+  # Viral Hepatitis
+  - range: "B15-B19"
+    description: "Viral hepatitis (acute and chronic)"
+    infectious: true
+    chronic: true
+    typical_lab_pattern: "Elevated liver enzymes (SGOT/SGPT), bilirubin, possible jaundice"
+    examples: ["Acute Hepatitis B (B16)", "Chronic Hepatitis B (B18.1)", "Chronic Hepatitis C (B18.2)"]
+    
+  # HIV Disease
+  - range: "B20-B24"
+    description: "HIV disease and related conditions"
+    infectious: true
+    chronic: true
+    typical_lab_pattern: "Leukopenia, lymphopenia, anemia, low CD4 (if available)"
+    examples: ["HIV disease (B20)"]
+    sensitive: true
+    safety_note: "Indicative only - serology confirmation required"
+    
+  # Other Viral Diseases
+  - range: "B25-B34"
+    description: "Other viral diseases"
+    infectious: true
+    chronic: false
+    
+  # Mycoses
+  - range: "B35-B49"
+    description: "Fungal infections"
+    infectious: true
+    chronic: true
+    
+  # Protozoal Diseases
+  - range: "B50-B64"
+    description: "Protozoal diseases including malaria"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Anemia, thrombocytopenia, possible hemolysis"
+    examples: ["Malaria (B50-B54)"]
+    
+  # Helminthiases
+  - range: "B65-B83"
+    description: "Helminth infections"
+    infectious: true
+    chronic: true
+    typical_lab_pattern: "Eosinophilia, possible anemia"
+    
+  # Pediculosis, Acariasis and Other Infestations
+  - range: "B85-B89"
+    description: "Ectoparasitic infestations"
+    infectious: true
+    chronic: false
+    
+  # Sequelae of Infectious and Parasitic Diseases
+  - range: "B90-B94"
+    description: "Sequelae of infectious diseases"
+    infectious: false
+    chronic: true
+    
+  # Bacterial, Viral and Other Infectious Agents
+  - range: "B95-B97"
+    description: "Infectious agent identification codes"
+    infectious: true
+    chronic: false
+    
+  # Other Infectious Diseases
+  - range: "B99"
+    description: "Other and unspecified infectious diseases"
+    infectious: true
+    chronic: false
+    
+  # ====================================
+  # NEOPLASMS (C00-D49)
+  # ====================================
+  
+  # Malignant Neoplasms
+  - range: "C00-C97"
+    description: "Malignant neoplasms of various sites"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Variable - depends on site and type"
+    sensitive: true
+    safety_note: "Indicative only - histopathology confirmation required"
+    
+  # In Situ Neoplasms
+  - range: "D00-D09"
+    description: "In situ neoplasms"
+    infectious: false
+    chronic: true
+    
+  # Benign Neoplasms
+  - range: "D10-D36"
+    description: "Benign neoplasms"
+    infectious: false
+    chronic: true
+    
+  # Neoplasms of Uncertain Behavior
+  - range: "D37-D48"
+    description: "Neoplasms of uncertain or unknown behavior"
+    infectious: false
+    chronic: true
+    sensitive: true
+    
+  # ====================================
+  # DISEASES OF BLOOD AND IMMUNE SYSTEM (D50-D89)
+  # ====================================
+  
+  # Anemias
+  - range: "D50-D64"
+    description: "Anemias and other blood disorders"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Low hemoglobin, low hematocrit, possible iron deficiency markers"
+    examples: ["Iron deficiency anemia (D50.9)", "Anemia unspecified (D64.9)"]
+    
+  # Coagulation Defects
+  - range: "D65-D69"
+    description: "Coagulation defects and purpura"
+    infectious: false
+    chronic: true
+    
+  # Other Disorders of Blood
+  - range: "D70-D77"
+    description: "Other blood and immune system disorders"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # ENDOCRINE, NUTRITIONAL AND METABOLIC (E00-E90)
+  # ====================================
+  
+  # Thyroid Disorders
+  - range: "E00-E07"
+    description: "Thyroid gland disorders"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Abnormal TSH, T3, T4 levels"
+    
+  # Diabetes Mellitus
+  - range: "E08-E13"
+    description: "Diabetes mellitus and related conditions"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Elevated glucose, glucosuria, possible ketonuria, elevated HbA1c"
+    examples: ["Type 2 DM (E11.9)", "Type 2 DM with hyperglycemia (E11.65)"]
+    
+  # Other Endocrine Disorders
+  - range: "E20-E35"
+    description: "Other endocrine disorders"
+    infectious: false
+    chronic: true
+    
+  # Nutritional Deficiencies
+  - range: "E40-E64"
+    description: "Nutritional deficiencies"
+    infectious: false
+    chronic: true
+    
+  # Obesity and Other Hyperalimentation
+  - range: "E65-E68"
+    description: "Obesity and related metabolic disorders"
+    infectious: false
+    chronic: true
+    examples: ["Obesity unspecified (E66.9)"]
+    
+  # Metabolic Disorders
+  - range: "E70-E90"
+    description: "Metabolic disorders"
+    infectious: false
+    chronic: true
+    examples: ["Hyperlipidemia (E78.5)"]
+    
+  # ====================================
+  # MENTAL AND BEHAVIORAL DISORDERS (F01-F99)
+  # ====================================
+  
+  - range: "F01-F99"
+    description: "Mental and behavioral disorders"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Clinical diagnosis - lab findings usually normal"
+    
+  # ====================================
+  # DISEASES OF NERVOUS SYSTEM (G00-G99)
+  # ====================================
+  
+  # Inflammatory Diseases of CNS
+  - range: "G00-G09"
+    description: "Inflammatory diseases of central nervous system"
+    infectious: true
+    chronic: false
+    
+  # Systemic Atrophies
+  - range: "G10-G14"
+    description: "Systemic atrophies affecting CNS"
+    infectious: false
+    chronic: true
+    
+  # Extrapyramidal and Movement Disorders
+  - range: "G20-G26"
+    description: "Extrapyramidal and movement disorders"
+    infectious: false
+    chronic: true
+    
+  # Other Degenerative Diseases
+  - range: "G30-G32"
+    description: "Other degenerative diseases of nervous system"
+    infectious: false
+    chronic: true
+    
+  # Demyelinating Diseases
+  - range: "G35-G37"
+    description: "Demyelinating diseases of CNS"
+    infectious: false
+    chronic: true
+    
+  # Episodic and Paroxysmal Disorders
+  - range: "G40-G47"
+    description: "Episodic and paroxysmal disorders"
+    infectious: false
+    chronic: true
+    examples: ["Epilepsy", "Migraine", "Headache"]
+    
+  # Nerve, Nerve Root and Plexus Disorders
+  - range: "G50-G59"
+    description: "Nerve, nerve root and plexus disorders"
+    infectious: false
+    chronic: true
+    
+  # Polyneuropathies
+  - range: "G60-G64"
+    description: "Polyneuropathies and other peripheral nervous system disorders"
+    infectious: false
+    chronic: true
+    
+  # Diseases of Myoneural Junction and Muscle
+  - range: "G70-G73"
+    description: "Diseases of myoneural junction and muscle"
+    infectious: false
+    chronic: true
+    
+  # Cerebral Palsy and Other Paralytic Syndromes
+  - range: "G80-G83"
+    description: "Cerebral palsy and other paralytic syndromes"
+    infectious: false
+    chronic: true
+    
+  # Other Disorders of Nervous System
+  - range: "G90-G99"
+    description: "Other disorders of nervous system"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF EYE AND ADNEXA (H00-H59)
+  # ====================================
+  
+  - range: "H00-H59"
+    description: "Diseases of eye and adnexa"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF EAR AND MASTOID (H60-H95)
+  # ====================================
+  
+  - range: "H60-H95"
+    description: "Diseases of ear and mastoid process"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF CIRCULATORY SYSTEM (I00-I99)
+  # ====================================
+  
+  # Acute Rheumatic Fever
+  - range: "I00-I02"
+    description: "Acute rheumatic fever"
+    infectious: false
+    chronic: false
+    
+  # Chronic Rheumatic Heart Disease
+  - range: "I05-I09"
+    description: "Chronic rheumatic heart disease"
+    infectious: false
+    chronic: true
+    
+  # Hypertensive Diseases
+  - range: "I10-I16"
+    description: "Hypertensive diseases"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Elevated blood pressure, usually normal lab values"
+    examples: ["Essential hypertension (I10)", "Hypertensive heart disease (I11)"]
+    
+  # Ischemic Heart Disease
+  - range: "I20-I25"
+    description: "Ischemic heart disease"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Elevated cardiac enzymes (if acute), possible ECG changes"
+    
+  # Pulmonary Heart Disease
+  - range: "I26-I28"
+    description: "Pulmonary heart disease"
+    infectious: false
+    chronic: true
+    
+  # Other Forms of Heart Disease
+  - range: "I30-I52"
+    description: "Other forms of heart disease"
+    infectious: false
+    chronic: true
+    
+  # Heart Failure
+  - range: "I50"
+    description: "Heart failure"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Possible elevated BNP, signs of fluid overload"
+    examples: ["Heart failure unspecified (I50.9)", "Left ventricular failure (I50.1)"]
+    
+  # Cerebrovascular Diseases
+  - range: "I60-I69"
+    description: "Cerebrovascular diseases"
+    infectious: false
+    chronic: false
+    typical_lab_pattern: "Possible elevated blood pressure, imaging findings"
+    examples: ["Cerebral infarction (I63.9)"]
+    
+  # Diseases of Arteries, Arterioles and Capillaries
+  - range: "I70-I79"
+    description: "Diseases of arteries, arterioles and capillaries"
+    infectious: false
+    chronic: true
+    
+  # Diseases of Veins, Lymphatic Vessels
+  - range: "I80-I89"
+    description: "Diseases of veins and lymphatic vessels"
+    infectious: false
+    chronic: true
+    
+  # Other Disorders of Circulatory System
+  - range: "I95-I99"
+    description: "Other disorders of circulatory system"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF RESPIRATORY SYSTEM (J00-J99)
+  # ====================================
+  
+  # Acute Upper Respiratory Infections
+  - range: "J00-J06"
+    description: "Acute upper respiratory infections"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Possible leukocytosis, elevated inflammatory markers"
+    examples: ["Common cold (J00)", "Acute URTI (J06.9)"]
+    
+  # Influenza and Pneumonia
+  - range: "J09-J18"
+    description: "Influenza and pneumonia"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Leukocytosis, elevated inflammatory markers, possible hypoxia"
+    examples: ["Pneumonia (J18.9)", "Bronchopneumonia (J18.0)"]
+    
+  # Other Acute Lower Respiratory Infections
+  - range: "J20-J22"
+    description: "Other acute lower respiratory infections"
+    infectious: true
+    chronic: false
+    examples: ["Acute bronchitis (J20.9)"]
+    
+  # Other Diseases of Upper Respiratory Tract
+  - range: "J30-J39"
+    description: "Other diseases of upper respiratory tract"
+    infectious: false
+    chronic: true
+    
+  # Chronic Lower Respiratory Diseases
+  - range: "J40-J47"
+    description: "Chronic lower respiratory diseases"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Possible elevated inflammatory markers, pulmonary function test abnormalities"
+    examples: ["COPD (J44.9)", "COPD with acute infection (J44.0)", "Asthma (J45.9)"]
+    
+  # Lung Diseases Due to External Agents
+  - range: "J60-J70"
+    description: "Lung diseases due to external agents"
+    infectious: false
+    chronic: true
+    
+  # Other Respiratory Diseases
+  - range: "J80-J99"
+    description: "Other respiratory diseases"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF DIGESTIVE SYSTEM (K00-K95)
+  # ====================================
+  
+  # Diseases of Oral Cavity
+  - range: "K00-K14"
+    description: "Diseases of oral cavity, salivary glands and jaws"
+    infectious: false
+    chronic: true
+    
+  # Diseases of Esophagus
+  - range: "K20-K31"
+    description: "Diseases of esophagus, stomach and duodenum"
+    infectious: false
+    chronic: true
+    examples: ["Gastritis (K29.70)", "Functional dyspepsia (K30)"]
+    
+  # Diseases of Appendix
+  - range: "K35-K38"
+    description: "Diseases of appendix"
+    infectious: false
+    chronic: false
+    
+  # Hernia
+  - range: "K40-K46"
+    description: "Hernia"
+    infectious: false
+    chronic: true
+    
+  # Noninfective Enteritis and Colitis
+  - range: "K50-K52"
+    description: "Noninfective enteritis and colitis"
+    infectious: false
+    chronic: true
+    
+  # Other Diseases of Intestines
+  - range: "K55-K64"
+    description: "Other diseases of intestines"
+    infectious: false
+    chronic: true
+    examples: ["Constipation (K59.0)"]
+    
+  # Diseases of Peritoneum
+  - range: "K65-K67"
+    description: "Diseases of peritoneum"
+    infectious: false
+    chronic: false
+    
+  # Diseases of Liver
+  - range: "K70-K77"
+    description: "Diseases of liver"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Elevated liver enzymes, possible bilirubin elevation"
+    
+  # Diseases of Gallbladder
+  - range: "K80-K87"
+    description: "Diseases of gallbladder, biliary tract and pancreas"
+    infectious: false
+    chronic: true
+    
+  # Other Diseases of Digestive System
+  - range: "K90-K95"
+    description: "Other diseases of digestive system"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF SKIN (L00-L99)
+  # ====================================
+  
+  - range: "L00-L99"
+    description: "Diseases of skin and subcutaneous tissue"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF MUSCULOSKELETAL SYSTEM (M00-M99)
+  # ====================================
+  
+  # Arthropathies
+  - range: "M00-M25"
+    description: "Arthropathies"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Possible elevated inflammatory markers, autoantibodies"
+    
+  # Systemic Connective Tissue Disorders
+  - range: "M30-M36"
+    description: "Systemic connective tissue disorders"
+    infectious: false
+    chronic: true
+    examples: ["Systemic involvement unspecified (M35.9)"]
+    
+  # Dorsopathies
+  - range: "M40-M54"
+    description: "Dorsopathies"
+    infectious: false
+    chronic: true
+    
+  # Soft Tissue Disorders
+  - range: "M60-M79"
+    description: "Soft tissue disorders"
+    infectious: false
+    chronic: true
+    examples: ["Panniculitis (M79.3)"]
+    
+  # Osteopathies and Chondropathies
+  - range: "M80-M94"
+    description: "Osteopathies and chondropathies"
+    infectious: false
+    chronic: true
+    
+  # Other Disorders of Musculoskeletal System
+  - range: "M95-M99"
+    description: "Other disorders of musculoskeletal system"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # DISEASES OF GENITOURINARY SYSTEM (N00-N99)
+  # ====================================
+  
+  # Glomerular Diseases
+  - range: "N00-N08"
+    description: "Glomerular diseases"
+    infectious: false
+    chronic: true
+    
+  # Renal Tubulo-Interstitial Diseases
+  - range: "N10-N16"
+    description: "Renal tubulo-interstitial diseases"
+    infectious: false
+    chronic: true
+    
+  # Renal Failure
+  - range: "N17-N19"
+    description: "Renal failure"
+    infectious: false
+    chronic: true
+    
+  # Urolithiasis
+  - range: "N20-N23"
+    description: "Urolithiasis"
+    infectious: false
+    chronic: true
+    
+  # Other Disorders of Kidney and Ureter
+  - range: "N25-N29"
+    description: "Other disorders of kidney and ureter"
+    infectious: false
+    chronic: true
+    
+  # Other Diseases of Urinary System
+  - range: "N30-N39"
+    description: "Other diseases of urinary system"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Urinary leukocytosis, positive nitrite, possible bacteriuria"
+    examples: ["UTI (N39.0)"]
+    
+  # Diseases of Male Genital Organs
+  - range: "N40-N51"
+    description: "Diseases of male genital organs"
+    infectious: false
+    chronic: true
+    
+  # Disorders of Breast
+  - range: "N60-N65"
+    description: "Disorders of breast"
+    infectious: false
+    chronic: true
+    
+  # Inflammatory Diseases of Female Pelvic Organs
+  - range: "N70-N77"
+    description: "Inflammatory diseases of female pelvic organs"
+    infectious: true
+    chronic: false
+    
+  # Noninflammatory Disorders of Female Genital Tract
+  - range: "N80-N98"
+    description: "Noninflammatory disorders of female genital tract"
+    infectious: false
+    chronic: true
+    
+  # Other Disorders of Genitourinary System
+  - range: "N99"
+    description: "Other disorders of genitourinary system"
+    infectious: false
+    chronic: true
+    
+  # Chronic Kidney Disease
+  - range: "N18"
+    description: "Chronic kidney disease"
+    infectious: false
+    chronic: true
+    typical_lab_pattern: "Elevated creatinine, elevated urea, anemia, possible electrolyte abnormalities"
+    examples: ["CKD stage 3 (N18.3)", "CKD stage 4 (N18.4)", "CKD stage 5 (N18.5)", "CKD unspecified (N18.9)"]
+    
+  # ====================================
+  # PREGNANCY, CHILDBIRTH AND PUERPERIUM (O00-O99)
+  # ====================================
+  
+  - range: "O00-O99"
+    description: "Pregnancy, childbirth and puerperium"
+    infectious: false
+    chronic: false
+    
+  # ====================================
+  # PERINATAL PERIOD (P00-P96)
+  # ====================================
+  
+  - range: "P00-P96"
+    description: "Certain conditions originating in perinatal period"
+    infectious: false
+    chronic: false
+    
+  # ====================================
+  # CONGENITAL MALFORMATIONS (Q00-Q99)
+  # ====================================
+  
+  - range: "Q00-Q99"
+    description: "Congenital malformations, deformations and chromosomal abnormalities"
+    infectious: false
+    chronic: true
+    
+  # ====================================
+  # SYMPTOMS, SIGNS AND ABNORMAL FINDINGS (R00-R94)
+  # ====================================
+  
+  # Symptoms and Signs Involving Circulatory and Respiratory Systems
+  - range: "R00-R09"
+    description: "Symptoms and signs involving circulatory and respiratory systems"
+    infectious: false
+    chronic: false
+    
+  # Symptoms and Signs Involving Digestive System and Abdomen
+  - range: "R10-R19"
+    description: "Symptoms and signs involving digestive system and abdomen"
+    infectious: false
+    chronic: false
+    
+  # Symptoms and Signs Involving Skin and Subcutaneous Tissue
+  - range: "R20-R23"
+    description: "Symptoms and signs involving skin and subcutaneous tissue"
+    infectious: false
+    chronic: false
+    
+  # Symptoms and Signs Involving Nervous and Musculoskeletal Systems
+  - range: "R25-R29"
+    description: "Symptoms and signs involving nervous and musculoskeletal systems"
+    infectious: false
+    chronic: false
+    
+  # Symptoms and Signs Involving Urinary System
+  - range: "R30-R39"
+    description: "Symptoms and signs involving urinary system"
+    infectious: false
+    chronic: false
+    
+  # Symptoms and Signs Involving Cognition, Perception, Emotional State
+  - range: "R40-R46"
+    description: "Symptoms and signs involving cognition, perception, emotional state and behavior"
+    infectious: false
+    chronic: false
+    
+  # Symptoms and Signs Involving Speech and Voice
+  - range: "R47-R49"
+    description: "Symptoms and signs involving speech and voice"
+    infectious: false
+    chronic: false
+    
+  # General Symptoms and Signs
+  - range: "R50-R69"
+    description: "General symptoms and signs"
+    infectious: false
+    chronic: false
+    examples: ["Fever unspecified (R50.9)"]
+    
+  # Abnormal Findings on Examination
+  - range: "R70-R94"
+    description: "Abnormal findings on examination of blood, urine and other body fluids, and abnormal diagnostic imaging findings"
+    infectious: false
+    chronic: false
+    
+  # ====================================
+  # INJURY, POISONING AND OTHER CONSEQUENCES (S00-T98)
+  # ====================================
+  
+  - range: "S00-T98"
+    description: "Injury, poisoning and certain other consequences of external causes"
+    infectious: false
+    chronic: false
+    
+  # ====================================
+  # EXTERNAL CAUSES OF MORBIDITY AND MORTALITY (V00-Y99)
+  # ====================================
+  
+  - range: "V00-Y99"
+    description: "External causes of morbidity and mortality"
+    infectious: false
+    chronic: false
+    
+  # ====================================
+  # FACTORS INFLUENCING HEALTH STATUS (Z00-Z99)
+  # ====================================
+  
+  - range: "Z00-Z99"
+    description: "Factors influencing health status and contact with health services"
+    infectious: false
+    chronic: false
+    examples: ["Asymptomatic HIV infection (Z21)"]
+    
+  # ====================================
+  # SPECIAL CODES (U00-U99)
+  # ====================================
+  
+  # COVID-19
+  - range: "U07.1-U07.2"
+    description: "COVID-19, virus identified or not identified"
+    infectious: true
+    chronic: false
+    typical_lab_pattern: "Possible leukocytosis or leukopenia, elevated inflammatory markers, hypoxia"
+    examples: ["COVID-19 virus identified (U07.1)"]
+
+# Range inference confidence levels
+confidence_levels:
+  high: "Specific ICD-10 code with strong clinical correlation"
+  medium: "ICD-10 range with moderate clinical correlation"
+  low: "Broad category or group level only"
+  sensitive: "Group level only - requires confirmation"
+

@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Model files (keep structure, ignore large files)
+models/checkpoints/*.h5
+models/checkpoints/*.ckpt
+models/tokenizer/*.pkl
+models/tokenizer/*.json
+
+# Data (keep structure)
+data/processed/*.csv
+data/tokenizer/*
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output files
+prediction_result.json
+*.json.bak
+
+# TensorBoard
+runs/
+tensorboard/
+
