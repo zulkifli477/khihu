@@ -1,0 +1,256 @@
+# Lab Reference Ranges
+# Age, gender, and condition-specific reference ranges
+
+reference_ranges:
+  # Hemoglobin (g/dL)
+  hemoglobin:
+    unit: "g/dL"
+    age_gender_specific:
+      - age_range: [0, 1]  # months
+        male: [10.0, 13.0]
+        female: [10.0, 13.0]
+      - age_range: [1, 6]  # months to years
+        male: [9.5, 14.0]
+        female: [9.5, 14.0]
+      - age_range: [6, 12]  # years
+        male: [11.5, 15.5]
+        female: [11.5, 15.5]
+      - age_range: [12, 18]  # years
+        male: [13.0, 16.0]
+        female: [12.0, 15.0]
+      - age_range: [18, 999]  # adult
+        male: [13.5, 17.5]
+        female: [12.0, 15.5]
+    pregnancy_adjustment:
+      trimester_1: [11.0, 13.5]
+      trimester_2: [10.5, 13.0]
+      trimester_3: [10.0, 12.5]
+  
+  # Hematocrit (%)
+  hematocrit:
+    unit: "%"
+    age_gender_specific:
+      - age_range: [0, 1]
+        male: [30, 40]
+        female: [30, 40]
+      - age_range: [1, 6]
+        male: [28, 42]
+        female: [28, 42]
+      - age_range: [6, 12]
+        male: [35, 45]
+        female: [35, 45]
+      - age_range: [12, 18]
+        male: [37, 49]
+        female: [36, 46]
+      - age_range: [18, 999]
+        male: [40, 54]
+        female: [36, 48]
+  
+  # Leukosit (cells/μL)
+  leukosit:
+    unit: "cells/μL"
+    age_specific:
+      - age_range: [0, 1]
+        range: [6000, 17500]
+      - age_range: [1, 2]
+        range: [6000, 17000]
+      - age_range: [2, 4]
+        range: [5500, 15500]
+      - age_range: [4, 6]
+        range: [5000, 14500]
+      - age_range: [6, 18]
+        range: [4500, 13500]
+      - age_range: [18, 999]
+        range: [4000, 11000]
+  
+  # Trombosit (cells/μL)
+  trombosit:
+    unit: "cells/μL"
+    universal:
+      range: [150000, 450000]
+    critical_low: 50000
+    critical_high: 1000000
+  
+  # Glucose (mg/dL)
+  glucose:
+    unit: "mg/dL"
+    fasting:
+      normal: [70, 100]
+      prediabetes: [100, 125]
+      diabetes: [126, 999]
+    random:
+      normal: [70, 140]
+      elevated: [140, 200]
+      diabetes: [200, 999]
+    postprandial_2h:
+      normal: [70, 140]
+      prediabetes: [140, 200]
+      diabetes: [200, 999]
+  
+  # Creatinine (mg/dL)
+  kreatinin:
+    unit: "mg/dL"
+    age_gender_specific:
+      - age_range: [0, 18]
+        male: [0.3, 0.9]
+        female: [0.3, 0.9]
+      - age_range: [18, 60]
+        male: [0.7, 1.2]
+        female: [0.6, 1.1]
+      - age_range: [60, 999]
+        male: [0.8, 1.3]
+        female: [0.7, 1.2]
+  
+  # Urea/Ureum (mg/dL)
+  ureum:
+    unit: "mg/dL"
+    age_specific:
+      - age_range: [0, 18]
+        range: [10, 40]
+      - age_range: [18, 60]
+        range: [15, 45]
+      - age_range: [60, 999]
+        range: [20, 50]
+  
+  # SGOT/AST (U/L)
+  sgot:
+    unit: "U/L"
+    universal:
+      range: [10, 40]
+    method_dependent: true
+  
+  # SGPT/ALT (U/L)
+  sgpt:
+    unit: "U/L"
+    universal:
+      range: [10, 40]
+    method_dependent: true
+  
+  # Bilirubin Total (mg/dL)
+  bilirubin:
+    unit: "mg/dL"
+    age_specific:
+      - age_range: [0, 1]  # days
+        range: [0.0, 12.0]  # Higher in newborns
+      - age_range: [1, 999]
+        range: [0.2, 1.2]
+  
+  # Temperature (°C)
+  temperature:
+    unit: "°C"
+    normal: [36.1, 37.2]
+    fever: [37.3, 38.0]
+    high_fever: [38.1, 40.0]
+    hyperpyrexia: [40.1, 999]
+    hypothermia: [0, 35.0]
+  
+  # Blood Pressure (mmHg)
+  systolic_bp:
+    unit: "mmHg"
+    age_specific:
+      - age_range: [0, 1]
+        range: [70, 100]
+      - age_range: [1, 5]
+        range: [80, 110]
+      - age_range: [5, 12]
+        range: [90, 120]
+      - age_range: [12, 18]
+        range: [100, 130]
+      - age_range: [18, 60]
+        range: [90, 140]
+      - age_range: [60, 999]
+        range: [100, 150]
+    hypertension_stage:
+      normal: [0, 120]
+      elevated: [120, 129]
+      stage_1: [130, 139]
+      stage_2: [140, 179]
+      crisis: [180, 999]
+  
+  diastolic_bp:
+    unit: "mmHg"
+    age_specific:
+      - age_range: [0, 1]
+        range: [40, 60]
+      - age_range: [1, 5]
+        range: [50, 70]
+      - age_range: [5, 12]
+        range: [55, 80]
+      - age_range: [12, 18]
+        range: [60, 85]
+      - age_range: [18, 60]
+        range: [60, 90]
+      - age_range: [60, 999]
+        range: [60, 90]
+    hypertension_stage:
+      normal: [0, 80]
+      stage_1: [80, 89]
+      stage_2: [90, 119]
+      crisis: [120, 999]
+  
+  # Heart Rate (bpm)
+  heart_rate:
+    unit: "bpm"
+    age_specific:
+      - age_range: [0, 1]
+        range: [100, 160]
+      - age_range: [1, 3]
+        range: [90, 150]
+      - age_range: [3, 6]
+        range: [80, 120]
+      - age_range: [6, 12]
+        range: [70, 110]
+      - age_range: [12, 18]
+        range: [60, 100]
+      - age_range: [18, 999]
+        range: [60, 100]
+  
+  # Respiratory Rate (per minute)
+  respiratory_rate:
+    unit: "per minute"
+    age_specific:
+      - age_range: [0, 1]
+        range: [30, 60]
+      - age_range: [1, 3]
+        range: [24, 40]
+      - age_range: [3, 6]
+        range: [22, 34]
+      - age_range: [6, 12]
+        range: [18, 30]
+      - age_range: [12, 18]
+        range: [12, 20]
+      - age_range: [18, 999]
+        range: [12, 20]
+  
+  # SpO2 (%)
+  spo2:
+    unit: "%"
+    universal:
+      normal: [95, 100]
+      mild_hypoxia: [90, 94]
+      moderate_hypoxia: [85, 89]
+      severe_hypoxia: [0, 84]
+
+# Device/Method specific adjustments
+device_adjustments:
+  # Some devices may have different reference ranges
+  # This allows method-specific adjustments
+  sgot:
+    method_1: {factor: 1.0, offset: 0}
+    method_2: {factor: 1.1, offset: 2}
+  
+  sgpt:
+    method_1: {factor: 1.0, offset: 0}
+    method_2: {factor: 1.05, offset: 1}
+
+# Condition-specific adjustments
+condition_adjustments:
+  pregnancy:
+    hemoglobin: {adjustment: -1.0, unit: "g/dL"}
+    hematocrit: {adjustment: -3.0, unit: "%"}
+    creatinine: {adjustment: -0.1, unit: "mg/dL"}
+  
+  altitude:
+    hemoglobin: {adjustment: +1.0, unit: "g/dL", condition: ">1500m"}
+    hematocrit: {adjustment: +3.0, unit: "%", condition: ">1500m"}
+

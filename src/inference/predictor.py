@@ -11,6 +11,7 @@ from src.preprocessing.tokenizer import MedicalTokenizer
 from src.preprocessing.feature_engineering import MedicalFeatureEngineer
 from src.safety.rule_engine import RuleEngine
 from src.safety.medical_safety_layer import MedicalSafetyLayer
+from src.reasoning.clinical_reasoning_engine import ClinicalReasoningEngine
 from src.utils.helpers import load_yaml_config, ensure_dir
 from src.utils.logger import setup_logger
 
@@ -19,13 +20,15 @@ class MedicalPredictor:
     Predictor for Medical CDSS inference
     """
     
-    def __init__(self, model_path: str = None, config_path: str = "config/model_config.yaml"):
+    def __init__(self, model_path: str = None, config_path: str = "config/model_config.yaml",
+                 enable_reasoning: bool = True):
         """
         Initialize predictor
         
         Args:
             model_path: Path to trained model
             config_path: Path to model configuration
+            enable_reasoning: Whether to enable ClinicalReasoningEngine integration
         """
         self.config = load_yaml_config(config_path)
         self.icd10_config = load_yaml_config("config/icd10_mapping.yaml")
@@ -33,6 +36,15 @@ class MedicalPredictor:
         self.rule_engine = RuleEngine()
         self.safety_layer = MedicalSafetyLayer()  # Post-prediction safety layer
         self.feature_engineer = MedicalFeatureEngineer()
+        
+        # Initialize Clinical Reasoning Engine (optional integration)
+        self.enable_reasoning = enable_reasoning
+        if enable_reasoning:
+            self.reasoning_engine = ClinicalReasoningEngine()
+            self.logger.info("ClinicalReasoningEngine integrated")
+        else:
+            self.reasoning_engine = None
+            self.logger.info("ClinicalReasoningEngine disabled - using rule-based validation only")
         
         # Load tokenizer
         self.tokenizer = MedicalTokenizer(
@@ -172,6 +184,17 @@ class MedicalPredictor:
         if self.model is None:
             raise ValueError("Model not loaded. Please load a trained model first.")
         
+        # Step 0: Clinical Reasoning (if enabled)
+        reasoning_result = None
+        if self.enable_reasoning and self.reasoning_engine:
+            try:
+                self.logger.info("Running ClinicalReasoningEngine...")
+                reasoning_result = self.reasoning_engine.reason(patient_data)
+                self.logger.info(f"Clinical reasoning completed - Primary: {reasoning_result.get('diagnosis_utama', {}).get('nama', 'N/A')}")
+            except Exception as e:
+                self.logger.warning(f"ClinicalReasoningEngine failed: {e}. Continuing with model inference only.")
+                reasoning_result = None
+        
         # Preprocess
         inputs = self.preprocess_input(patient_data)
         
@@ -206,6 +229,30 @@ class MedicalPredictor:
             'intervention_recommendations': intervention_recommendations,
             'interpretasi_klinis': self._generate_clinical_interpretation(decoded, patient_data)
         }
+        
+        # Integrate reasoning interpretation if available
+        if reasoning_result and reasoning_result.get('interpretasi'):
+            # Combine model interpretation with reasoning interpretation
+            reasoning_interpretation = reasoning_result['interpretasi']
+            result['interpretasi_klinis'] = f"{result['interpretasi_klinis']} {reasoning_interpretation}"
+        
+        # Add reasoning metadata if available
+        if reasoning_result:
+            result['reasoning_metadata'] = {
+                'reasoning_enabled': True,
+                'reasoning_confidence': reasoning_result.get('confidence_percent', 0),
+                'reasoning_severity': reasoning_result.get('severity'),
+                'reasoning_risk': reasoning_result.get('risk_level'),
+                'evidence_summary': {
+                    'data_completeness': reasoning_result.get('reasoning_metadata', {}).get('evidence_summary', {}).get('data_completeness', 0),
+                    'abnormal_values_count': len(reasoning_result.get('reasoning_metadata', {}).get('evidence_summary', {}).get('abnormal_values', [])),
+                    'red_flags_count': len(reasoning_result.get('reasoning_metadata', {}).get('evidence_summary', {}).get('red_flags', []))
+                }
+            }
+        else:
+            result['reasoning_metadata'] = {
+                'reasoning_enabled': False
+            }
         
         # Step 1: Add safety checks (rule engine)
         validated_result = self.rule_engine.validate_predictions(result, patient_data)
@@ -247,6 +294,12 @@ class MedicalPredictor:
             interpretation_parts.append(
                 f"Tanda vital: Tekanan darah {patient_data['systolic_bp']}/{patient_data.get('diastolic_bp', 'N/A')} mmHg, "
                 f"Nadi {patient_data['heart_rate']} bpm."
+            )
+        
+        # Add note if reasoning was used
+        if self.enable_reasoning and self.reasoning_engine:
+            interpretation_parts.append(
+                "(Interpretasi ini telah diperkaya dengan Clinical Reasoning Engine untuk analisis klinis yang lebih komprehensif.)"
             )
         
         return " ".join(interpretation_parts)

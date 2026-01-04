@@ -1,0 +1,275 @@
+{
+  "folder_structure": {
+    "root": {
+      "path": "src",
+      "python_files": ["main.py"],
+      "file_count": 1
+    },
+    "model": {
+      "path": "model",
+      "python_files": ["transformer_model.py", "heads.py", "loss.py"],
+      "file_count": 3
+    },
+    "preprocessing": {
+      "path": "preprocessing",
+      "python_files": ["data_loader.py", "tokenizer.py", "feature_engineering.py"],
+      "file_count": 3
+    },
+    "training": {
+      "path": "training",
+      "python_files": ["trainer.py", "metrics.py"],
+      "file_count": 2
+    },
+    "inference": {
+      "path": "inference",
+      "python_files": ["predictor.py", "multimodal_predictor.py", "governed_predictor.py"],
+      "file_count": 3
+    },
+    "reasoning": {
+      "path": "reasoning",
+      "python_files": [
+        "clinical_reasoning_engine.py",
+        "evidence_aggregator.py",
+        "pattern_matcher.py",
+        "differential_generator.py",
+        "confidence_estimator.py",
+        "context_enricher.py"
+      ],
+      "file_count": 6
+    },
+    "safety": {
+      "path": "safety",
+      "python_files": ["medical_safety_layer.py", "rule_engine.py", "safety_checks.py"],
+      "file_count": 3
+    },
+    "lab_interface": {
+      "path": "lab_interface",
+      "python_files": [
+        "base_adapter.py",
+        "hl7_adapter.py",
+        "astm_adapter.py",
+        "fhir_adapter.py",
+        "csv_json_adapter.py",
+        "interface_manager.py"
+      ],
+      "file_count": 6
+    },
+    "lab_normalization": {
+      "path": "lab_normalization",
+      "python_files": [
+        "normalizer.py",
+        "unit_converter.py",
+        "analyte_mapper.py",
+        "reference_range_engine.py"
+      ],
+      "file_count": 4
+    },
+    "inference_modes": {
+      "path": "inference_modes",
+      "python_files": ["lab_triggered_mode.py"],
+      "file_count": 1
+    },
+    "imaging_interface": {
+      "path": "imaging_interface",
+      "python_files": ["dicom_loader.py", "metadata_parser.py", "study_registry.py"],
+      "file_count": 3
+    },
+    "imaging_preprocessing": {
+      "path": "imaging_preprocessing",
+      "python_files": ["normalization.py", "windowing.py", "augmentation.py"],
+      "file_count": 3
+    },
+    "imaging_models": {
+      "path": "imaging_models",
+      "python_files": ["xray_feature_extractor.py", "ct_feature_extractor.py"],
+      "file_count": 2
+    },
+    "imaging_reasoning": {
+      "path": "imaging_reasoning",
+      "python_files": ["imaging_clinical_mapper.py", "imaging_support_scorer.py"],
+      "file_count": 2
+    },
+    "governance": {
+      "path": "governance",
+      "python_files": [
+        "audit_logger.py",
+        "decision_trace.py",
+        "explainability.py",
+        "confidence_calibrator.py"
+      ],
+      "file_count": 4
+    },
+    "compliance": {
+      "path": "compliance",
+      "python_files": ["risk_registry.py", "usage_constraints.py"],
+      "file_count": 2
+    },
+    "utils": {
+      "path": "utils",
+      "python_files": ["logger.py", "helpers.py", "disease_group_mapper.py"],
+      "file_count": 3
+    },
+    "audit": {
+      "path": "audit",
+      "python_files": ["code_auditor.py"],
+      "file_count": 1
+    }
+  },
+  "file_status": {
+    "transformer_model.py": "USED",
+    "tokenizer.py": "USED",
+    "feature_engineering.py": "USED",
+    "data_loader.py": "USED",
+    "trainer.py": "USED",
+    "metrics.py": "USED",
+    "predictor.py": "USED",
+    "multimodal_predictor.py": "USED",
+    "governed_predictor.py": "USED",
+    "clinical_reasoning_engine.py": "USED",
+    "evidence_aggregator.py": "USED",
+    "pattern_matcher.py": "USED",
+    "differential_generator.py": "USED",
+    "confidence_estimator.py": "USED",
+    "context_enricher.py": "USED",
+    "medical_safety_layer.py": "USED",
+    "rule_engine.py": "USED",
+    "safety_checks.py": "USED",
+    "base_adapter.py": "USED",
+    "hl7_adapter.py": "USED",
+    "astm_adapter.py": "USED",
+    "fhir_adapter.py": "USED",
+    "csv_json_adapter.py": "USED",
+    "interface_manager.py": "USED",
+    "normalizer.py": "USED",
+    "unit_converter.py": "USED",
+    "analyte_mapper.py": "USED",
+    "reference_range_engine.py": "USED",
+    "lab_triggered_mode.py": "USED",
+    "dicom_loader.py": "USED",
+    "metadata_parser.py": "USED",
+    "study_registry.py": "USED",
+    "normalization.py": "USED",
+    "windowing.py": "USED",
+    "augmentation.py": "IDLE (preserved)",
+    "xray_feature_extractor.py": "USED",
+    "ct_feature_extractor.py": "USED",
+    "imaging_clinical_mapper.py": "USED",
+    "imaging_support_scorer.py": "USED",
+    "audit_logger.py": "USED",
+    "decision_trace.py": "USED",
+    "explainability.py": "USED",
+    "confidence_calibrator.py": "USED",
+    "risk_registry.py": "USED",
+    "usage_constraints.py": "USED",
+    "code_auditor.py": "USED",
+    "logger.py": "USED",
+    "helpers.py": "USED",
+    "disease_group_mapper.py": "USED",
+    "heads.py": "USED",
+    "loss.py": "USED"
+  },
+  "function_class_usage": {
+    "clinical_reasoning_engine.py": [
+      "class ClinicalReasoningEngine",
+      "def reason()",
+      "def _generate_interpretation()",
+      "def _determine_severity()",
+      "def _determine_risk_level()",
+      "def _generate_intervention()",
+      "def _generate_action_suggestions()",
+      "def _generate_medication_recommendations()",
+      "def _generate_safety_warnings()"
+    ],
+    "evidence_aggregator.py": [
+      "class EvidenceAggregator",
+      "def aggregate()",
+      "def _identify_abnormal_values()",
+      "def _identify_red_flags()"
+    ],
+    "pattern_matcher.py": [
+      "class PatternMatcher",
+      "def match_patterns()",
+      "def _calculate_fit_score()"
+    ],
+    "differential_generator.py": [
+      "class DifferentialGenerator",
+      "def generate_differentials()"
+    ],
+    "confidence_estimator.py": [
+      "class ConfidenceEstimator",
+      "def estimate_confidence()"
+    ],
+    "context_enricher.py": [
+      "class ClinicalContextEnricher",
+      "def enrich_context()"
+    ],
+    "medical_safety_layer.py": [
+      "class MedicalSafetyLayer",
+      "def apply_safety_layer()",
+      "def evaluate_red_flags()",
+      "def assess_confidence_override()",
+      "def apply_sensitive_disease_rules()",
+      "def generate_safety_warnings()"
+    ],
+    "rule_engine.py": [
+      "class RuleEngine",
+      "def validate_predictions()",
+      "def get_drug_recommendations()",
+      "def get_intervention_recommendations()"
+    ],
+    "predictor.py": [
+      "class MedicalPredictor",
+      "def predict()",
+      "def decode_predictions()",
+      "def preprocess_input()"
+    ],
+    "governed_predictor.py": [
+      "class GovernedPredictor",
+      "def predict()"
+    ],
+    "multimodal_predictor.py": [
+      "class MultimodalPredictor",
+      "def predict_with_imaging()"
+    ]
+  },
+  "integration_report": {
+    "core_to_reasoning": "OK",
+    "predictor_to_reasoning": "SEPARATE (can be integrated)",
+    "reasoning_to_safety": "OK",
+    "safety_to_imaging": "OK",
+    "imaging_to_governance": "OK",
+    "governed_predictor_integration": "OK",
+    "multimodal_predictor_integration": "OK",
+    "lab_to_predictor": "OK",
+    "safety_to_governance": "OK"
+  },
+  "output_consistency": {
+    "common_fields": [
+      "diagnosis_utama",
+      "diagnosis_banding",
+      "interpretasi",
+      "severity",
+      "confidence",
+      "confidence_percent",
+      "intervensi",
+      "saran_tindakan",
+      "rekomendasi_obat",
+      "safety_warning"
+    ],
+    "governance_fields": [
+      "decision_trace_id",
+      "explainability_summary",
+      "confidence_basis",
+      "regulatory_notice"
+    ],
+    "imaging_fields": [
+      "imaging_support"
+    ],
+    "lab_fields": [
+      "lab_traceability"
+    ],
+    "status": "CONSISTENT"
+  },
+  "notes": "Tidak ada file dihapus. Semua module terintegrasi dan sinkron. ClinicalReasoningEngine adalah modul terpisah yang dapat diintegrasikan dengan MedicalPredictor jika diperlukan. Saat ini MedicalPredictor menggunakan rule_engine untuk validasi. Semua output JSON field konsisten di seluruh modul."
+}
+

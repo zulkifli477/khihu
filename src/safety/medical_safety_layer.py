@@ -431,6 +431,14 @@ class MedicalSafetyLayer:
             result['severity'] = result['severity'].get('level', result.get('severity', {}).get('level', 'Sedang'))
         if isinstance(result.get('risk'), dict):
             result['risk'] = result['risk'].get('level', result.get('risk', {}).get('level', 'Sedang'))
+
+        result['modifier'] = {
+            'gaya_hidup': patient_data.get('gaya_hidup', patient_data.get('lifestyle_activity', patient_data.get('physical_activity'))),
+            'rokok': patient_data.get('rokok', patient_data.get('smoking', patient_data.get('smoking_status'))),
+            'alkohol': patient_data.get('alkohol', patient_data.get('alcohol', patient_data.get('alcohol_status'))),
+            'golongan_darah': patient_data.get('golongan_darah', patient_data.get('blood_type'))
+        }
+        result['modifier'] = {k: v for k, v in result['modifier'].items() if v is not None}
         
         # Step 7: Format final output
         final_output = self._format_final_output(result)
@@ -471,6 +479,14 @@ class MedicalSafetyLayer:
                         'confidence': banding.get('confidence', 0.0)
                     })
         
+        saran_tindakan = predictions.get('saran_tindakan')
+        if not isinstance(saran_tindakan, list) or not saran_tindakan:
+            saran_tindakan = predictions.get('intervention_recommendations', [])
+
+        intervensi = predictions.get('intervensi')
+        if not intervensi:
+            intervensi = ', '.join(predictions.get('intervention_recommendations', []))
+
         # Format output
         output = {
             'diagnosis_utama': {
@@ -483,11 +499,14 @@ class MedicalSafetyLayer:
             'severity': predictions.get('severity', 'Sedang'),
             'risk_level': predictions.get('risk', {}).get('level', predictions.get('risk', 'Sedang')) if isinstance(predictions.get('risk'), dict) else predictions.get('risk', 'Sedang'),
             'confidence': predictions.get('confidence_score', 0.0),
-            'intervensi': ', '.join(predictions.get('intervention_recommendations', [])),
-            'saran_tindakan': predictions.get('saran_tindakan', []),
+            'intervensi': intervensi,
+            'saran_tindakan': saran_tindakan,
             'rekomendasi_obat': predictions.get('drug_recommendations', []),
             'safety_warning': predictions.get('safety_warning', [])
         }
+
+        if isinstance(predictions.get('modifier'), dict):
+            output['modifier'] = predictions.get('modifier')
         
         # Ensure severity and risk_level are uppercase
         severity_map = {

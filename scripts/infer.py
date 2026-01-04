@@ -98,46 +98,89 @@ def main():
         print("PREDICTION RESULTS")
         print("=" * 60)
         
+        diagnosis_utama = result.get('diagnosis_utama')
+        if not diagnosis_utama and isinstance(result.get('diagnosis_primary'), dict):
+            dp = result.get('diagnosis_primary', {})
+            diagnosis_utama = {
+                'icd10': dp.get('code', ''),
+                'nama': dp.get('name', ''),
+                'confidence_label': dp.get('confidence_label', 'NORMAL')
+            }
+
         print(f"\n📋 DIAGNOSIS UTAMA:")
-        print(f"   Code: {result['diagnosis_primary']['code']}")
-        print(f"   Name: {result['diagnosis_primary']['name']}")
-        print(f"   Confidence: {result['diagnosis_primary']['confidence']:.1%}")
+        if isinstance(diagnosis_utama, dict):
+            print(f"   Code: {diagnosis_utama.get('icd10', '')}")
+            print(f"   Name: {diagnosis_utama.get('nama', '')}")
+            if diagnosis_utama.get('confidence_label'):
+                print(f"   Confidence Label: {diagnosis_utama.get('confidence_label')}")
         
         print(f"\n🔍 DIAGNOSIS BANDING:")
-        for i, banding in enumerate(result['diagnosis_banding'], 1):
-            print(f"   {i}. {banding['code']}: {banding['name']} ({banding['confidence']:.1%})")
+        for i, banding in enumerate(result.get('diagnosis_banding', []) or [], 1):
+            if isinstance(banding, dict):
+                code = banding.get('icd10', banding.get('code', ''))
+                name = banding.get('nama', banding.get('name', ''))
+                conf = banding.get('confidence', 0.0)
+                try:
+                    conf_str = f"{float(conf):.1%}"
+                except Exception:
+                    conf_str = str(conf)
+                print(f"   {i}. {code}: {name} ({conf_str})")
         
         print(f"\n⚠️ TINGKAT KEPARAHAN:")
-        print(f"   Level: {result['severity']['level']}")
-        print(f"   Confidence: {result['severity']['confidence']:.1%}")
+        severity = result.get('severity')
+        if isinstance(severity, dict):
+            print(f"   Level: {severity.get('level', '')}")
+            if 'confidence' in severity:
+                try:
+                    print(f"   Confidence: {float(severity.get('confidence', 0.0)):.1%}")
+                except Exception:
+                    pass
+        else:
+            print(f"   Level: {severity}")
         
         print(f"\n🎯 TINGKAT RISIKO:")
-        print(f"   Level: {result['risk']['level']}")
-        print(f"   Confidence: {result['risk']['confidence']:.1%}")
+        risk_level = result.get('risk_level')
+        if not risk_level and isinstance(result.get('risk'), dict):
+            risk_level = result.get('risk', {}).get('level')
+        print(f"   Level: {risk_level}")
         
-        print(f"\n📊 CONFIDENCE SCORE: {result['confidence_score']:.1%}")
+        confidence = result.get('confidence', result.get('confidence_score', 0.0))
+        try:
+            print(f"\n📊 CONFIDENCE SCORE: {float(confidence):.1%}")
+        except Exception:
+            print(f"\n📊 CONFIDENCE SCORE: {confidence}")
         
         print(f"\n💊 REKOMENDASI OBAT (Kategori - TANPA DOSIS):")
-        for drug in result['drug_recommendations']:
+        rekomendasi_obat = result.get('rekomendasi_obat', result.get('drug_recommendations', []))
+        for drug in (rekomendasi_obat or []):
             print(f"   - {drug}")
         
         print(f"\n🏥 INTERVENSI AWAL:")
-        for intervention in result['intervention_recommendations']:
-            print(f"   - {intervention}")
+        intervensi = result.get('intervensi')
+        if intervensi:
+            print(f"   - {intervensi}")
+        else:
+            for intervention in (result.get('intervention_recommendations') or []):
+                print(f"   - {intervention}")
         
         print(f"\n📝 INTERPRETASI KLINIS:")
-        print(f"   {result['interpretasi_klinis']}")
+        print(f"   {result.get('interpretasi', result.get('interpretasi_klinis', ''))}")
         
-        if result.get('safety_warnings'):
+        safety_warnings = result.get('safety_warning', result.get('safety_warnings'))
+        if safety_warnings:
             print(f"\n🚨 SAFETY WARNINGS:")
-            for warning in result['safety_warnings']:
-                print(f"   ⚠️ [{warning['severity']}] {warning['message']}")
+            for warning in safety_warnings:
+                if isinstance(warning, dict):
+                    sev = warning.get('severity', '')
+                    msg = warning.get('message', '')
+                    print(f"   ⚠️ [{sev}] {msg}")
         
-        print(f"\n" + "=" * 60)
-        print("DISCLAIMER MEDIS:")
-        print("=" * 60)
-        print(result['disclaimer'])
-        print("=" * 60)
+        if result.get('disclaimer'):
+            print(f"\n" + "=" * 60)
+            print("DISCLAIMER MEDIS:")
+            print("=" * 60)
+            print(result['disclaimer'])
+            print("=" * 60)
         
         # Save to JSON
         output_file = "prediction_result.json"
